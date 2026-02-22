@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Energy Foods Results</title>
+
+<!-- Bootstrap 5 CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<!-- FontAwesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<!-- Custom CSS -->
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body class="bg-light">
+
+<div class="container py-4">
+
+    <!-- Section Title -->
+    <div class="text-center mb-5">
+        <h2>⚡ အင်အားဖြစ်စေသောအစားအစာများ</h2>
+        <p class="text-muted">ဤအစားအစာများသည် စွမ်းအင်အတွက် အဓိကဖြစ်သော ကာဗိုဟိုက်ဒရိတ်၊ ပရိုတိန်း၊ အဆီများ ပါဝင်သည်။</p>
+    </div>
+
+    <!-- Food Cards Container -->
+    <div class="row" id="foodContainer"></div>
+
+</div>
+
+<!-- Bootstrap 5 JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Custom JS -->
+<!-- <script src="script.js"></script> -->
+ 
+<script>
+
+// ===== Demo Energy Food Data =====
+const energyFoods = [
+{
+    name:"ထမင်း",
+    image:"https://images.unsplash.com/photo-1604908176997-125f25cc6f3d",
+    calories:200,
+    protein:4,
+    carbs:45,
+    fat:1,
+    description:"စွမ်းအင်ပေးသော ကာဗိုဟိုက်ဒရိတ်များ ပါဝင်သည်။"
+},
+{
+    name:"နံပြား",
+    image:"https://images.unsplash.com/photo-1589302168068-964664d93dc0",
+    calories:250,
+    protein:6,
+    carbs:50,
+    fat:3,
+    description:"မနက်စာအတွက် စွမ်းအင်ပြည့်စုံစေသည်။"
+},
+{
+    name:"အာလူး",
+    image:"https://images.unsplash.com/photo-1582515073490-dc6a4bcd2f5f",
+    calories:160,
+    protein:4,
+    carbs:37,
+    fat:0,
+    description:"သဘာဝကာဗိုဟိုက်ဒရိတ် အများပါဝင်သည်။"
+}
+];
+
+// ===== Render Function =====
+const container = document.getElementById("foodContainer");
+
+energyFoods.forEach(food => {
+    container.innerHTML += `
+        <div class="food-card">
+            <img src="${food.image}" alt="${food.name}">
+            <div class="food-details">
+                <h2>${food.name}</h2>
+                <div class="food-info">
+                    <div>Calories: ${food.calories}</div>
+                    <div>Protein: ${food.protein} g</div>
+                    <div>Carbs: ${food.carbs}</div>
+                    <div>Fat: ${food.fat} g</div>
+                </div>
+                <p class="description">${food.description}</p>
+            </div>
+        </div>
+    `;
+});
+
+</script>
+</body>
+</html>

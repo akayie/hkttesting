@@ -1,0 +1,383 @@
+/* General */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* Body */
+body {
+    background: #f5f7fa;
+}
+
+/* Hero */
+.hero h1 {
+    font-size: 2.5rem;
+}
+.hero p {
+    font-size: 1.2rem;
+}
+
+/* Card Scroll Animation */
+.scroll-card {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.5s ease;
+}
+.scroll-card.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* about.html */
+
+
+
+/* Hover Scale for About Section */
+.hover-scale:hover {
+  transform: scale(1.05);
+  transition: transform 0.5s ease;
+}
+
+/* Team Card */
+.team-card {
+  background: linear-gradient(to bottom, #ffffff, #fdf2f8);
+  border-radius: 1.5rem;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+  transition: all 0.5s ease;
+}
+.team-card:hover {
+  transform: translateY(-12px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+/* Gradient Animated Name */
+.team-card-title {
+  font-size: 1.75rem;
+  font-weight: 800;
+  background: linear-gradient(270deg,#EC4899,#F472B6,#F9A8D4,#EC4899);
+  background-size: 800% 800%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 8px rgba(236,72,153,0.6);
+  animation: gradient-glow 5s ease infinite;
+  transition: transform 0.3s ease;
+}
+.team-card:hover .team-card-title {
+  transform: scale(1.2);
+}
+
+/* Gradient animation */
+@keyframes gradient-glow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+
+
+/* chart.html */
+
+/* Scroll Card Animation */
+.scroll-card {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.5s ease;
+}
+
+.scroll-card.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Table button */
+#seeMoreBtn {
+    transition: transform 0.3s ease;
+}
+#seeMoreBtn:hover {
+    transform: scale(1.05);
+}
+
+/* Card hover shadow */
+.card:hover {
+    transform: translateY(-5px);
+    transition: transform 0.3s ease;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+/* detail.html */
+
+/* Meal Image */
+.meal-img {
+    width: 100%;
+    max-height: 300px;
+    object-fit: cover;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* Food Card */
+.food-card {
+    display: flex;
+    gap: 1.5rem;
+    background: #fff;
+    border-radius: 12px;
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 0 12px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+}
+.food-card:hover {
+    box-shadow: 0 0 20px rgba(0,123,255,0.25);
+    transform: translateY(-5px);
+}
+.food-card img {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+.food-card .card-body {
+    flex: 1;
+}
+
+/* Responsive */
+@media(max-width:576px){
+    .food-card{
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+/* eng.html */
+
+/* Food Card */
+.food-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 1rem;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+}
+.food-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 20px rgba(0,123,255,0.25);
+}
+
+/* Food Image */
+.food-card img {
+    width: 100%;
+    max-width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+/* Food Info Grid */
+.food-info {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.5rem;
+    margin: 0.5rem 0;
+}
+.food-info div {
+    background: #f0f0f0;
+    padding: 0.5rem;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+/* Description */
+.description {
+    font-size: 0.9rem;
+    color: #555;
+}
+
+
+/* regs.html */
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #1ccd51;
+    position: relative;
+    margin: 0;
+}
+
+/* Background Image */
+.bg-img {
+    background: url('https://img.freepik.com/free-photo/top-view-tasty-grapefruits-juicy-fruit-slices-pink-surface_140725-88299.jpg') no-repeat center center/cover;
+    z-index: -1;
+    filter: brightness(0.7);
+}
+
+/* Form Container */
+.form-container {
+    backdrop-filter: blur(10px);
+    animation: fadeIn 0.6s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity:0; transform:translateY(20px);}
+    to { opacity:1; transform:translateY(0);}
+}
+
+/* Input & Select Focus */
+.form-control:focus,
+.form-select:focus {
+    border-color: #1ccd51;
+    box-shadow: 0 0 0 0.2rem rgba(28,205,81,0.25);
+}
+
+/* Button */
+.btn-primary {
+    background: #ff6347;
+    border: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+.btn-primary:hover {
+    background: #ff99aa;
+    color: #800040;
+    transform: scale(1.05);
+}
+
+/* Error message */
+#errorMsg {
+    color: red;
+    font-size: 0.9rem;
+}
+
+/* Responsive adjustments */
+@media(max-width:768px){
+    .form-container {
+        width: 90%;
+    }
+}
+
+/* login.html */
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #1ccd51;
+    margin: 0;
+    position: relative;
+}
+
+/* Background Image */
+.bg-img {
+    background: url('https://img.freepik.com/free-photo/top-view-tasty-grapefruits-juicy-fruit-slices-pink-surface_140725-88299.jpg') no-repeat center center/cover;
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    filter: brightness(0.7);
+}
+
+/* Form Container */
+.form-container {
+    backdrop-filter: blur(10px);
+    animation: fadeIn 0.6s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px);}
+    to { opacity: 1; transform: translateY(0);}
+}
+
+/* Input Focus */
+.form-control:focus {
+    border-color: #1ccd51;
+    box-shadow: 0 0 0 0.2rem rgba(28,205,81,0.25);
+}
+
+/* Button */
+.btn-primary {
+    background: #ffc0cb;
+    color: #b30059;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn-primary:hover {
+    background: #ff99aa;
+    transform: scale(1.05);
+}
+
+/* Error Message */
+#errorMsg {
+    color: red;
+    font-size: 0.9rem;
+}
+
+/* Responsive Adjustments */
+@media(max-width:576px) {
+    .form-container {
+        width: 90%;
+    }
+}
+
+/* meal.html */
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+}
+
+/* Section Title */
+.section-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #007bff;
+}
+
+/* Meal Card */
+.meal-card {
+    background: #fff;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    border-radius: 1rem;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    transition: 0.3s;
+}
+
+.meal-card:hover {
+    transform: translateY(-5px);
+}
+
+.meal-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+/* Buttons */
+.btn-skip {
+    background: #ccc;
+    color: #333;
+}
+
+.btn-skip:hover {
+    background: #bbb;
+}
+
+.daily-log {
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    transition: 0.3s;
+}
+
+.daily-log:hover {
+    transform: translateY(-2px);
+}
+
+/* Inputs */
+#weight {
+    max-width: 120px;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 576px) {
+    .meal-card img {
+        height: 180px;
+    }
+}

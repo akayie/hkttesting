@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NutriGuide - Home</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f6f9;
+    margin:0;
+}
+
+.section-title{
+    text-align:center;
+    margin:30px 0;
+    font-size:28px;
+    font-weight:bold;
+}
+
+.container{
+    width:90%;
+    max-width:1000px;
+    margin:auto;
+}
+
+.meal-card{
+    background:white;
+    padding:20px;
+    margin-bottom:30px;
+    border-radius:12px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.08);
+    transition:0.3s;
+}
+
+.meal-card:hover{
+    transform:translateY(-5px);
+}
+
+.meal-card img{
+    width:100%;
+    height:200px;
+    object-fit:cover;
+    border-radius:8px;
+}
+
+.btn{
+    padding:8px 15px;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+    text-decoration:none;
+    display:inline-block;
+    margin-right:10px;
+}
+
+.btn-primary{
+    background:#007bff;
+    color:white;
+}
+
+.btn-skip{
+    background:#ccc;
+}
+
+.daily-log{
+    padding:25px;
+    background:#fff;
+    margin-top:40px;
+    text-align:center;
+    box-shadow:0 5px 15px rgba(0,0,0,0.08);
+}
+
+input[type="number"]{
+    padding:5px;
+    width:120px;
+}
+</style>
+</head>
+<body>
+
+<h2 class="section-title">အစားအစာအစီအစဉ်</h2>
+
+<div class="container" id="mealContainer"></div>
+
+<!-- Daily Log -->
+<div class="daily-log">
+<h3>နေ့စဉ်အချက်အလက်</h3>
+
+<div>
+<label><input type="checkbox" id="breakfast"> မနက်စာစားပြီး</label>
+<label><input type="checkbox" id="lunch"> နေ့လည်စာစားပြီး</label>
+<label><input type="checkbox" id="dinner"> ညစာစားပြီး</label>
+</div>
+
+<br>
+
+<label>ယနေ့အလေးချိန် (kg):</label>
+<input type="number" id="weight" step="0.1">
+
+<br><br>
+
+<button class="btn btn-primary" onclick="saveLog()">သိမ်းမည်</button>
+
+</div>
+
+<script>
+
+// ===== Demo Meal Data =====
+const meals = [
+{
+    id:1,
+    type:"breakfast",
+    title:"မနက်စာ",
+    image:"https://images.unsplash.com/photo-1490645935967-10de6ba17061",
+    energy:"ထမင်း",
+    body:"ကြက်သား",
+    protective:"ပန်းသီး"
+},
+{
+    id:2,
+    type:"lunch",
+    title:"နေ့လည်စာ",
+    image:"https://images.unsplash.com/photo-1546069901-ba9599a7e63c",
+    energy:"နံပြား",
+    body:"ငါး",
+    protective:"သီးနှံ"
+},
+{
+    id:3,
+    type:"dinner",
+    title:"ညစာ",
+    image:"https://images.unsplash.com/photo-1551218808-94e220e084d2",
+    energy:"ထမင်း",
+    body:"အမဲသား",
+    protective:"ဟင်းသီးဟင်းရွက်"
+}
+];
+
+// ===== Render Meals =====
+const container = document.getElementById("mealContainer");
+
+meals.forEach(meal => {
+    container.innerHTML += `
+        <div class="meal-card">
+            <h3>${meal.title}</h3>
+            <img src="${meal.image}">
+            <p><strong>စွမ်းအင်အစားအစာ:</strong> ${meal.energy}</p>
+            <p><strong>ကိုယ်ခန္ဓာကြီးထွားအစားအစာ:</strong> ${meal.body}</p>
+            <p><strong>ကာကွယ်ဆေးအစားအစာ:</strong> ${meal.protective}</p>
+            <a href="#" class="btn btn-primary">အသေးစိတ် ဖတ်ရှုရန်</a>
+            <button class="btn btn-skip">ကျော်မည်</button>
+        </div>
+    `;
+});
+
+// ===== Save Daily Log =====
+function saveLog(){
+    const log = {
+        breakfast: document.getElementById("breakfast").checked,
+        lunch: document.getElementById("lunch").checked,
+        dinner: document.getElementById("dinner").checked,
+        weight: document.getElementById("weight").value
+    };
+
+    console.log("Saved Log:", log);
+
+    alert("နေ့စဉ်အချက်အလက် သိမ်းပြီးပါပြီ ✅");
+
+    localStorage.setItem("dailyLog", JSON.stringify(log));
+}
+
+</script>
+
+</body>
+</html>

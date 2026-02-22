@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>အစားအစာအစီအစဉ်အသေးစိတ်</title>
+
+<!-- Bootstrap 5 CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<!-- FontAwesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<!-- Custom CSS -->
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body class="bg-light">
+
+<div class="container py-4">
+
+  <!-- Page Header -->
+  <h2 class="text-center mb-4">အစားအစာအစီအစဉ်အသေးစိတ်</h2>
+
+  <!-- Meal Content -->
+  <div id="mealContent"></div>
+
+  <!-- Back Button -->
+  <div class="text-center mt-3">
+    <a href="#" class="btn btn-outline-primary">
+      <i class="fa fa-arrow-left"></i> စာရင်းသို့ ပြန်သွားရန်
+    </a>
+  </div>
+
+</div>
+
+<!-- Bootstrap 5 JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Custom JS -->
+<!-- <script src="script.js"></script> -->
+<script>
+
+// ===== Demo Data =====
+const meal = {
+    meal_time: "မနက်စာ",
+    image: "https://images.unsplash.com/photo-1498837167922-ddd27525d352",
+    note: "အာဟာရပြည့်စုံစေသော မနက်စာအစီအစဉ်"
+};
+
+const energyFood = {
+    name: "ထမင်း",
+    image: "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d",
+    calories: 200,
+    protein: 4,
+    carbs: 45,
+    fat: 1,
+    description: "အင်အားပေးသော ကာဗိုဟိုက်ဒရိတ်များပါဝင်သည်။"
+};
+
+const bodyFood = {
+    name: "ကြက်သား",
+    image: "https://images.unsplash.com/photo-1604908554168-cc9d2c2d2f1d",
+    calories: 250,
+    protein: 30,
+    description: "ပရိုတိန်းဓာတ်များစွာပါဝင်သည်။"
+};
+
+const protectiveFood = {
+    name: "ပန်းသီး",
+    image: "https://images.unsplash.com/photo-1567306226416-28f0efdc88ce",
+    calories: 95,
+    fiber: 4,
+    sugar: 19,
+    vitamin: "Vitamin C",
+    minerals: "Potassium",
+    description: "ရောဂါကာကွယ်ပေးသော အမျှင်ဓာတ်များပါဝင်သည်။"
+};
+
+// ===== Render Function =====
+function createFoodCard(food, extraBadges="") {
+    return `
+        <div class="food-card">
+            <img src="${food.image}" alt="${food.name}">
+            <div class="card-body">
+                <h5>${food.name}</h5>
+                <div class="d-flex flex-wrap gap-2 mb-2">
+                    <div class="badge bg-primary p-2">ကယ်လိုရီ: ${food.calories}</div>
+                    ${food.protein ? `<div class="badge bg-success p-2">ပရိုတိန်း: ${food.protein}g</div>` : ""}
+                    ${extraBadges}
+                </div>
+                <p class="text-muted small">${food.description}</p>
+            </div>
+        </div>
+    `;
+}
+
+document.getElementById("mealContent").innerHTML = `
+    <img src="${meal.image}" class="meal-img mb-3">
+    <h4 class="text-center text-primary mb-3">${meal.meal_time}</h4>
+    <p><strong>မှတ်ချက်:</strong> ${meal.note}</p>
+
+    ${createFoodCard(energyFood,
+        `<div class="badge bg-warning text-dark p-2">ကာဗိုဟိုက်ဒရိတ်: ${energyFood.carbs}g</div>
+         <div class="badge bg-danger p-2">အဆီ: ${energyFood.fat}g</div>`
+    )}
+
+    ${createFoodCard(bodyFood)}
+
+    ${createFoodCard(protectiveFood,
+        `<div class="badge bg-info p-2">အမျှင်ဓာတ်: ${protectiveFood.fiber}g</div>
+         <div class="badge bg-warning text-dark p-2">သကြား: ${protectiveFood.sugar}g</div>
+         <div class="badge bg-success p-2">ဗီတာမင်: ${protectiveFood.vitamin}</div>
+         <div class="badge bg-secondary p-2">သတ္တုဓာတု: ${protectiveFood.minerals}</div>`
+    )}
+`;
+</script>
+</body>
+</html>

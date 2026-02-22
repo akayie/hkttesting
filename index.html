@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriGuide</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ================= HEADER / NAVBAR ================= -->
+<header class="sticky-top bg-danger">
+    <nav class="navbar navbar-expand-lg navbar-dark container">
+        <a class="navbar-brand" href="#"><img src="logo.jpg" alt="Logo" width="60"></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+            <ul class="navbar-nav gap-3">
+                <li class="nav-item"><a class="nav-link" href="#">ပင်မစာမျက်နှာ</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">ကျွန်ုပ်တို့အကြောင်း</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">အစားအစာအစီအစဉ်</a></li>
+                
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">အစားအစာများ</a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="#">Energy Foods</a></li>
+                        <li><a class="dropdown-item" href="#">Body Building</a></li>
+                        <li><a class="dropdown-item" href="#">Protective Foods</a></li>
+                    </ul>
+                </li>
+
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Account</a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="#">Login</a></li>
+                        <li><a class="dropdown-item" href="#">Logout</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </nav>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero d-flex align-items-center justify-content-center text-center text-white" 
+         style="height:80vh; background:linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1490818387583-1baba5e638af') center/cover no-repeat;">
+    <div class="hero-content">
+        <h1 class="display-4 mb-3">ကျန်းမာရေးအတွက် သင့်တင့်သည့် အစားအစာ</h1>
+        <p class="lead mb-4">သင့်ခန္ဓာကိုယ်လိုအပ်ချက်အလိုက် အာဟာရအကြံပြုချက်များကို ရယူနိုင်ပါသည်။</p>
+        <a href="#" class="btn btn-danger rounded-pill me-2">စမ်းသုံးရန်</a>
+        <a href="#" class="btn btn-outline-light rounded-pill">နောက်ထပ်ဖတ်ရန်</a>
+    </div>
+</section>
+
+<!-- ================= FOOD CARDS ================= -->
+<section class="section py-5 text-center">
+    <div class="container">
+        <h2 class="mb-5">အစားအစာ အမျိုးအစားများ</h2>
+        <div class="row justify-content-center g-4">
+            <div class="col-md-4">
+                <div class="card scroll-card shadow-sm h-100">
+                    <img src="https://images.unsplash.com/photo-1490818387583-1baba5e638af" class="card-img-top" alt="">
+                    <div class="card-body">
+                        <h5 class="card-title">Energy Foods</h5>
+                        <p class="card-text">Carbohydrate နှင့် Protein ပါဝင်သော အစားအစာများ</p>
+                        <a href="#" class="btn btn-danger">အသေးစိတ်</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card scroll-card shadow-sm h-100">
+                    <img src="https://images.unsplash.com/photo-1605296867304-46d5465a13f1" class="card-img-top" alt="">
+                    <div class="card-body">
+                        <h5 class="card-title">Body Building</h5>
+                        <p class="card-text">Protein မြင့်မားသော အစားအစာများ</p>
+                        <a href="#" class="btn btn-danger">အသေးစိတ်</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card scroll-card shadow-sm h-100">
+                    <img src="https://images.unsplash.com/photo-1506806732259-39c2d0268443" class="card-img-top" alt="">
+                    <div class="card-body">
+                        <h5 class="card-title">Protective Foods</h5>
+                        <p class="card-text">Vitamin နှင့် Mineral ပါဝင်သော အစားအစာများ</p>
+                        <a href="#" class="btn btn-danger">အသေးစိတ်</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="bg-dark text-white py-5">
+    <div class="container text-center text-md-start">
+        <div class="row mb-4">
+            <div class="col-md-6 mb-3">
+                <h5>NutriGuide</h5>
+                <p>သင့်ကျန်းမာရေးအတွက် အကောင်းဆုံး အကြံပြုချက်များ</p>
+            </div>
+            <div class="col-md-6 mb-3">
+                <h5>ဆက်သွယ်ရန်</h5>
+                <p>09-950371675</p>
+                <p>nutriguide@gmail.com</p>
+            </div>
+        </div>
+        <div class="text-center">© 2025 NutriGuide</div>
+    </div>
+</footer>
+
+<!-- Bootstrap JS + Popper -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Custom JS -->
+<script src="script.js"></script>
+</body>
+</html>

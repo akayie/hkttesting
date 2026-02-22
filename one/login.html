@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Nutrition Advice</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+:root {
+    --primary: #4CAF50;
+    --secondary: #81C784;
+    --bg: #E8F5E9;
+    --card: #ffffff;
+    --text: #333;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Noto Sans Myanmar',sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#E8F5E9,#C8E6C9);
+    color:var(--text);
+}
+
+/* NAVBAR */
+header{
+    background:linear-gradient(to right,#4CAF50,#8BC34A);
+    padding:15px 5%;
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    color:white;
+    font-size:1.6rem;
+    font-weight:bold;
+}
+
+.nav-links{
+    list-style:none;
+    display:flex;
+    gap:20px;
+}
+
+.nav-links li{
+    position:relative;
+}
+
+.nav-links a{
+    color:white;
+    text-decoration:none;
+}
+
+.dropdown{
+    position:absolute;
+    display:none;
+    background:white;
+    top:100%;
+    left:0;
+    border-radius:6px;
+    min-width:150px;
+}
+
+.dropdown a{
+    display:block;
+    padding:8px 10px;
+    color:#333;
+}
+
+.nav-links li:hover .dropdown{
+    display:block;
+}
+
+/* MAIN CONTAINER */
+.container{
+    max-width:900px;
+    margin:40px auto;
+    padding:20px;
+}
+
+.page-header{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.page-header h1{
+    color:#2E7D32;
+    margin-bottom:10px;
+}
+
+/* CARDS */
+.card{
+    background:var(--card);
+    padding:25px;
+    border-radius:12px;
+    margin-bottom:25px;
+    box-shadow:0 4px 15px rgba(0,0,0,0.08);
+}
+
+.summary-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:20px;
+    text-align:center;
+}
+
+.value{
+    font-size:2rem;
+    font-weight:bold;
+    color:var(--primary);
+}
+
+/* MEAL PLAN */
+.meal-plan{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+}
+
+.meal-item{
+    background:#F9F9F9;
+    padding:15px;
+    border-left:4px solid var(--secondary);
+    border-radius:8px;
+}
+
+.meal-item ul{
+    list-style:none;
+}
+
+.meal-item li{
+    margin-bottom:8px;
+}
+
+/* FOOTER */
+footer{
+    background:#2c3e50;
+    color:white;
+    padding:40px 20px;
+    margin-top:40px;
+}
+
+.footer-grid{
+    display:flex;
+    flex-wrap:wrap;
+    gap:30px;
+    justify-content:space-between;
+}
+
+.footer-links{
+    list-style:none;
+}
+
+.footer-links a{
+    color:white;
+    text-decoration:none;
+}
+
+.copyright{
+    text-align:center;
+    margin-top:20px;
+    opacity:0.7;
+}
+
+/* BUTTON */
+.btn{
+    display:inline-block;
+    padding:10px 20px;
+    background:#4CAF50;
+    color:white;
+    text-decoration:none;
+    border-radius:6px;
+    margin-top:10px;
+}
+
+@media(max-width:768px){
+    .meal-plan{
+        grid-template-columns:1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<nav>
+<div class="logo">NutriGuide</div>
+<ul class="nav-links">
+<li><a href="index.html">Home</a></li>
+<li><a href="#">Meal Plan</a></li>
+<li><a href="#">Food Result</a></li>
+<li>
+<a href="#">Food ▼</a>
+<div class="dropdown">
+<a href="#">Energy Foods</a>
+<a href="#">Body Building Foods</a>
+<a href="#">Protective Foods</a>
+</div>
+</li>
+</ul>
+</nav>
+</header>
+
+<div class="container">
+
+<div class="page-header">
+<h1>Nutrition Advice for You</h1>
+<p>Results calculated based on your personal information</p>
+</div>
+
+<!-- SUMMARY -->
+<div class="card summary-grid">
+<div>
+<h3>Calories</h3>
+<div class="value" id="calories">0</div>
+</div>
+<div>
+<h3>Protein</h3>
+<div class="value" id="protein">0</div>
+</div>
+<div>
+<h3>Carbs</h3>
+<div class="value" id="carbs">0</div>
+</div>
+<div>
+<h3>Fat</h3>
+<div class="value" id="fat">0</div>
+</div>
+</div>
+
+<!-- CHART -->
+<div class="card">
+<h2>Macronutrient Distribution</h2>
+<canvas id="macroChart"></canvas>
+</div>
+
+<!-- MEAL PLAN -->
+<div class="card">
+<h2>Sample Daily Meals</h2>
+<div class="meal-plan">
+<div class="meal-item">
+<h4>Breakfast</h4>
+<ul id="breakfast"></ul>
+</div>
+<div class="meal-item">
+<h4>Lunch</h4>
+<ul id="lunch"></ul>
+</div>
+<div class="meal-item">
+<h4>Dinner</h4>
+<ul id="dinner"></ul>
+</div>
+<div class="meal-item">
+<h4>Snack</h4>
+<ul id="snacks"></ul>
+</div>
+</div>
+</div>
+
+<a href="index.html" class="btn">Back</a>
+
+</div>
+
+<footer>
+<div class="footer-grid">
+<div>
+<h3>NutriGuide</h3>
+<p>The best nutrition advice for your health</p>
+</div>
+<div>
+<h3>Contact</h3>
+<p>09123456789</p>
+<p>info@nutriguide.com</p>
+</div>
+</div>
+<div class="copyright">
+© 2023 NutriGuide
+</div>
+</footer>
+
+<script>
+const data={
+calories:2200,
+protein:150,
+carbs:250,
+fat:65,
+macro:[27,45,28],
+meal:{
+breakfast:["2 boiled eggs","1 banana"],
+lunch:["Brown rice","Grilled chicken"],
+dinner:["Fish curry","Vegetables"],
+snacks:["Yogurt","Walnuts"]
+}
+};
+
+document.getElementById("calories").innerText=data.calories;
+document.getElementById("protein").innerText=data.protein;
+document.getElementById("carbs").innerText=data.carbs;
+document.getElementById("fat").innerText=data.fat;
+
+function fill(id,items){
+items.forEach(i=>{
+const li=document.createElement("li");
+li.textContent=i;
+document.getElementById(id).appendChild(li);
+});
+}
+
+fill("breakfast",data.meal.breakfast);
+fill("lunch",data.meal.lunch);
+fill("dinner",data.meal.dinner);
+fill("snacks",data.meal.snacks);
+
+new Chart(document.getElementById("macroChart"),{
+type:"doughnut",
+data:{
+labels:["Protein","Carbs","Fat"],
+datasets:[{
+data:data.macro,
+backgroundColor:["#4CAF50","#FF9800","#FFC107"]
+}]
+}
+});
+</script>
+
+</body>
+</html>

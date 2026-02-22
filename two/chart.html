@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Diet Chart</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f5f7fa;
+    margin:0;
+    padding:0;
+}
+
+.container{
+    width:90%;
+    max-width:1000px;
+    margin:auto;
+    padding:30px 0;
+}
+
+.page-header{
+    text-align:center;
+}
+
+.page-header h3{
+    font-size:40px;
+    color:#e43636;
+}
+
+.card{
+    background:white;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+    padding:20px;
+    margin:30px auto;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th, td{
+    padding:10px;
+    border:1px solid #ddd;
+    text-align:center;
+}
+
+th{
+    background:#f5f5f5;
+}
+
+button{
+    padding:8px 16px;
+    background:#36a2eb;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+.charts-container{
+    display:flex;
+    flex-wrap:wrap;
+    gap:30px;
+    justify-content:center;
+}
+
+.chart-card{
+    flex:1 1 400px;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+.chart-header{
+    text-align:center;
+    font-weight:bold;
+    margin-bottom:15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="page-header">
+        <h3>🍎 သင်၏ နေ့စဉ် အစားအစာ စာရင်း</h3>
+        <p>နေ့စဉ် စားသောက်မှုကို ထိန်းသိမ်းပြီး ကိုယ်အလေးချိန် တိုးတက်မှုကို ကြည့်ရှုနိုင်ပါသည်။</p>
+    </div>
+
+    <!-- BMI Section -->
+    <div id="bmiSection" class="card"></div>
+
+    <!-- Table -->
+    <div class="card">
+        <h4 style="text-align:center;">နေ့စဉ်စားသောက်မှု မှတ်တမ်းများ</h4>
+        <div style="overflow-x:auto;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>နေ့</th>
+                        <th>မနက်စာ</th>
+                        <th>နေ့လယ်စာ</th>
+                        <th>ညစာ</th>
+                        <th>ကိုယ်အလေးချိန် (kg)</th>
+                    </tr>
+                </thead>
+                <tbody id="dietTable"></tbody>
+            </table>
+        </div>
+        <div style="text-align:center;margin-top:10px;">
+            <button id="seeMoreBtn">နောက်ထပ် ဖတ်ရှုရန်</button>
+        </div>
+    </div>
+
+    <!-- Charts -->
+    <div class="charts-container">
+        <div class="chart-card">
+            <div class="chart-header">ကိုယ်အလေးချိန် တိုးတက်မှု</div>
+            <canvas id="barChart"></canvas>
+        </div>
+
+        <div class="chart-card">
+            <div class="chart-header">စားသောက်မှု ပြီးစီးမှု</div>
+            <canvas id="pieChart"></canvas>
+        </div>
+    </div>
+
+</div>
+
+<script>
+
+// ===== Demo Data =====
+const user = {
+    age: 23,
+    height: 165,
+};
+
+const logs = [
+    {breakfast:true, lunch:true, dinner:false, weight:45},
+    {breakfast:true, lunch:false, dinner:true, weight:46},
+    {breakfast:true, lunch:true, dinner:true, weight:46.5},
+    {breakfast:false, lunch:true, dinner:true, weight:47},
+    {breakfast:true, lunch:true, dinner:true, weight:47.5},
+    {breakfast:true, lunch:true, dinner:true, weight:48},
+    {breakfast:true, lunch:false, dinner:true, weight:48.5},
+];
+
+// ===== BMI =====
+let latestWeight = logs[logs.length-1].weight;
+let heightMeter = user.height / 100;
+let bmi = latestWeight / (heightMeter*heightMeter);
+
+let category = "";
+if(bmi < 18.5) category="အလွန်ပိန်";
+else if(bmi < 24.9) category="ပုံမှန်";
+else if(bmi < 29.9) category="အနည်းငယ်၀";
+else category="အ၀လွန်";
+
+document.getElementById("bmiSection").innerHTML = `
+    <h4>သင်၏ BMI - ${bmi.toFixed(2)} (${category})</h4>
+    <p>အသက် - ${user.age}</p>
+    <p>အရပ် - ${user.height} cm</p>
+    <p>ကိုယ်အလေးချိန် - ${latestWeight} kg</p>
+`;
+
+// ===== Table =====
+const tableBody = document.getElementById("dietTable");
+let visibleCount = 5;
+
+function renderTable(){
+    tableBody.innerHTML="";
+    logs.slice(0,visibleCount).forEach((log,index)=>{
+        tableBody.innerHTML += `
+            <tr>
+                <td>${index+1}</td>
+                <td>${log.breakfast ? "စားပြီး" : "မစားရသေး"}</td>
+                <td>${log.lunch ? "စားပြီး" : "မစားရသေး"}</td>
+                <td>${log.dinner ? "စားပြီး" : "မစားရသေး"}</td>
+                <td>${log.weight}</td>
+            </tr>
+        `;
+    });
+}
+
+renderTable();
+
+document.getElementById("seeMoreBtn").onclick = function(){
+    visibleCount +=5;
+    renderTable();
+    if(visibleCount >= logs.length){
+        this.style.display="none";
+    }
+}
+
+// ===== Charts =====
+const labels = logs.map((_,i)=>`Day ${i+1}`);
+const weights = logs.map(log=>log.weight);
+
+new Chart(document.getElementById('barChart'),{
+    type:'bar',
+    data:{
+        labels:labels,
+        datasets:[{
+            label:'Weight (kg)',
+            data:weights,
+            backgroundColor:'rgba(75,192,192,0.7)'
+        }]
+    }
+});
+
+let breakfastCount = logs.filter(l=>l.breakfast).length;
+let lunchCount = logs.filter(l=>l.lunch).length;
+let dinnerCount = logs.filter(l=>l.dinner).length;
+
+new Chart(document.getElementById('pieChart'),{
+    type:'pie',
+    data:{
+        labels:['မနက်စာ','နေ့လယ်စာ','ညစာ'],
+        datasets:[{
+            data:[breakfastCount,lunchCount,dinnerCount],
+            backgroundColor:['#36a2eb','#ffcd56','#ff6384']
+        }]
+    }
+});
+</script>
+
+</body>
+</html>

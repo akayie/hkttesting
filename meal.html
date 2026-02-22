@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NutriGuide - Home</title>
+
+<!-- Bootstrap 5 CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<!-- FontAwesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<!-- Custom CSS -->
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container py-5">
+
+  <h2 class="section-title text-center mb-5">အစားအစာအစီအစဉ်</h2>
+
+  <div class="row" id="mealContainer"></div>
+
+  <!-- Daily Log -->
+  <div class="daily-log p-4 mt-5 rounded-4 shadow-sm bg-white text-center">
+    <h3 class="mb-3">နေ့စဉ်အချက်အလက်</h3>
+
+    <div class="mb-3 d-flex justify-content-center gap-3 flex-wrap">
+      <div class="form-check">
+        <input class="form-check-input" type="checkbox" id="breakfast">
+        <label class="form-check-label" for="breakfast">မနက်စာစားပြီး</label>
+      </div>
+      <div class="form-check">
+        <input class="form-check-input" type="checkbox" id="lunch">
+        <label class="form-check-label" for="lunch">နေ့လည်စာစားပြီး</label>
+      </div>
+      <div class="form-check">
+        <input class="form-check-input" type="checkbox" id="dinner">
+        <label class="form-check-label" for="dinner">ညစာစားပြီး</label>
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label for="weight" class="form-label">ယနေ့အလေးချိန် (kg):</label>
+      <input type="number" id="weight" class="form-control w-auto mx-auto" step="0.1">
+    </div>
+
+    <button class="btn btn-success" onclick="saveLog()">သိမ်းမည်</button>
+  </div>
+
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Inline JS -->
+<script>
+  // ===== Demo Meal Data =====
+  const meals = [
+    {
+      id:1,
+      type:"breakfast",
+      title:"မနက်စာ",
+      image:"https://images.unsplash.com/photo-1490645935967-10de6ba17061",
+      energy:"ထမင်း",
+      body:"ကြက်သား",
+      protective:"ပန်းသီး"
+    },
+    {
+      id:2,
+      type:"lunch",
+      title:"နေ့လည်စာ",
+      image:"https://images.unsplash.com/photo-1546069901-ba9599a7e63c",
+      energy:"နံပြား",
+      body:"ငါး",
+      protective:"သီးနှံ"
+    },
+    {
+      id:3,
+      type:"dinner",
+      title:"ညစာ",
+      image:"https://images.unsplash.com/photo-1551218808-94e220e084d2",
+      energy:"ထမင်း",
+      body:"အမဲသား",
+      protective:"ဟင်းသီးဟင်းရွက်"
+    }
+  ];
+
+  // ===== Render Meals =====
+  const container = document.getElementById("mealContainer");
+
+  meals.forEach(meal => {
+      const card = document.createElement("div");
+      card.className = "col-md-4 mb-4";
+
+      card.innerHTML = `
+          <div class="meal-card p-3 rounded-4 shadow-sm bg-white h-100">
+              <h4>${meal.title}</h4>
+              <img src="${meal.image}" alt="${meal.title}" class="img-fluid rounded mb-3">
+              <p><strong>စွမ်းအင်အစားအစာ:</strong> ${meal.energy}</p>
+              <p><strong>ကိုယ်ခန္ဓာကြီးထွားအစားအစာ:</strong> ${meal.body}</p>
+              <p><strong>ကာကွယ်ဆေးအစားအစာ:</strong> ${meal.protective}</p>
+              <a href="#" class="btn btn-primary me-2 mb-2"><i class="fa fa-eye"></i> အသေးစိတ် ဖတ်ရှုရန်</a>
+              <button class="btn btn-secondary mb-2">ကျော်မည်</button>
+          </div>
+      `;
+      container.appendChild(card);
+  });
+
+  // ===== Save Daily Log =====
+  function saveLog(){
+      const log = {
+          breakfast: document.getElementById("breakfast").checked,
+          lunch: document.getElementById("lunch").checked,
+          dinner: document.getElementById("dinner").checked,
+          weight: document.getElementById("weight").value
+      };
+
+      console.log("Saved Log:", log);
+
+      alert("နေ့စဉ်အချက်အလက် သိမ်းပြီးပါပြီ ✅");
+
+      localStorage.setItem("dailyLog", JSON.stringify(log));
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Energy Foods Results</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f6f9;
+    margin:0;
+}
+
+.section-title{
+    text-align:center;
+    margin-top:20px;
+}
+
+.section-title h2{
+    font-size:28px;
+}
+
+.container{
+    width:90%;
+    max-width:1000px;
+    margin:20px auto;
+}
+
+.food-card{
+    background:white;
+    border-radius:12px;
+    padding:20px;
+    margin-bottom:20px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+    display:flex;
+    gap:20px;
+    align-items:center;
+    flex-wrap:wrap;
+    transition:0.3s;
+}
+
+.food-card:hover{
+    transform:translateY(-5px);
+}
+
+.food-card img{
+    width:150px;
+    height:150px;
+    object-fit:cover;
+    border-radius:12px;
+}
+
+.food-details{
+    flex:1;
+}
+
+.food-info{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:10px;
+    margin:10px 0;
+}
+
+.food-info div{
+    background:#f0f0f0;
+    padding:10px;
+    border-radius:8px;
+    text-align:center;
+    font-size:14px;
+}
+
+.description{
+    font-size:14px;
+    color:#555;
+}
+
+@media(max-width:768px){
+    .food-info{
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="section-title">
+    <h2>⚡ အင်အားဖြစ်စေသောအစားအစာများ</h2>
+    <p>ဤအစားအစာများသည် စွမ်းအင်အတွက် အဓိကဖြစ်သော ကာဗိုဟိုက်ဒရိတ်၊ ပရိုတိန်း၊ မိုဃ်းစိတ်အဆီများ ပါဝင်သည်။</p>
+</div>
+
+<div class="container" id="foodContainer"></div>
+
+<script>
+
+// ===== Demo Energy Food Data =====
+const energyFoods = [
+{
+    name:"ထမင်း",
+    image:"https://images.unsplash.com/photo-1604908176997-125f25cc6f3d",
+    calories:200,
+    protein:4,
+    carbs:45,
+    fat:1,
+    description:"စွမ်းအင်ပေးသော ကာဗိုဟိုက်ဒရိတ်များ ပါဝင်သည်။"
+},
+{
+    name:"နံပြား",
+    image:"https://images.unsplash.com/photo-1589302168068-964664d93dc0",
+    calories:250,
+    protein:6,
+    carbs:50,
+    fat:3,
+    description:"မနက်စာအတွက် စွမ်းအင်ပြည့်စုံစေသည်။"
+},
+{
+    name:"အာလူး",
+    image:"https://images.unsplash.com/photo-1582515073490-dc6a4bcd2f5f",
+    calories:160,
+    protein:4,
+    carbs:37,
+    fat:0,
+    description:"သဘာဝကာဗိုဟိုက်ဒရိတ် အများပါဝင်သည်။"
+}
+];
+
+// ===== Render Function =====
+const container = document.getElementById("foodContainer");
+
+energyFoods.forEach(food => {
+    container.innerHTML += `
+        <div class="food-card">
+            <img src="${food.image}" alt="${food.name}">
+            <div class="food-details">
+                <h2>${food.name}</h2>
+                <div class="food-info">
+                    <div>Calories: ${food.calories}</div>
+                    <div>Protein: ${food.protein} g</div>
+                    <div>Carbs: ${food.carbs}</div>
+                    <div>Fat: ${food.fat} g</div>
+                </div>
+                <p class="description">${food.description}</p>
+            </div>
+        </div>
+    `;
+});
+
+</script>
+
+</body>
+</html>

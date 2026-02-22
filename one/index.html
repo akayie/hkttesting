@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NutriGuide – Food and Nutrition Advice</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+:root {
+  --primary: #F59E0B;
+  --secondary: #10B981;
+  --tertiary: #3B82F6;
+  --dark: #1F2937;
+  --light: #F9FAFB;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Segoe UI',sans-serif;
+}
+
+body{
+  background:linear-gradient(135deg,#F3F4F6,#E5E7EB);
+}
+
+/* NAVBAR */
+header{
+  background:linear-gradient(to right,#4CAF50,#8BC34A);
+  position:sticky;
+  top:0;
+  z-index:1000;
+}
+
+nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 5%;
+}
+
+.logo{
+  font-size:1.8rem;
+  font-weight:700;
+  color:white;
+}
+
+.nav-links{
+  list-style:none;
+  display:flex;
+  gap:25px;
+}
+
+.nav-links li{
+  position:relative;
+}
+
+.nav-links a{
+  color:white;
+  text-decoration:none;
+  padding:6px 12px;
+  border-radius:5px;
+  transition:.3s;
+}
+
+.nav-links a:hover{
+  background:rgba(255,255,255,0.2);
+}
+
+/* DROPDOWN */
+.dropdown-content{
+  display:none;
+  position:absolute;
+  top:100%;
+  left:0;
+  background:white;
+  min-width:180px;
+  border-radius:6px;
+  box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+.dropdown-content a{
+  display:block;
+  padding:10px;
+  color:#333;
+}
+
+.dropdown-content a:hover{
+  background:#f1f8e9;
+  color:#4CAF50;
+}
+
+.nav-links li:hover .dropdown-content{
+  display:block;
+}
+
+/* HERO */
+.hero{
+  background:linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.6)),
+  url('https://images.unsplash.com/photo-1490818387583-1baba5e638af');
+  background-size:cover;
+  background-position:center;
+  text-align:center;
+  color:white;
+  padding:100px 20px;
+}
+
+.hero h1{
+  font-size:2.8rem;
+  margin-bottom:20px;
+}
+
+.hero p{
+  font-size:1.2rem;
+  margin-bottom:30px;
+}
+
+.btn{
+  display:inline-block;
+  padding:12px 30px;
+  background:#4CAF50;
+  color:white;
+  border-radius:30px;
+  text-decoration:none;
+  margin:10px;
+  transition:.3s;
+}
+
+.btn:hover{
+  background:transparent;
+  border:2px solid white;
+}
+
+/* SECTION */
+.section{
+  padding:80px 5%;
+}
+
+.section-title{
+  text-align:center;
+  margin-bottom:40px;
+}
+
+.section-title h2{
+  font-size:2.2rem;
+  color:#4CAF50;
+}
+
+/* FEATURE CARDS */
+.feature-grid{
+  display:flex;
+  flex-wrap:wrap;
+  gap:20px;
+  justify-content:center;
+}
+
+.feature-card{
+  background:white;
+  width:300px;
+  border-radius:15px;
+  overflow:hidden;
+  box-shadow:0 10px 20px rgba(0,0,0,0.1);
+  transition:.3s;
+}
+
+.feature-card:hover{
+  transform:translateY(-10px);
+}
+
+.feature-image img{
+  width:100%;
+  height:200px;
+  object-fit:cover;
+}
+
+.feature-content{
+  padding:15px;
+}
+
+/* FOOD CATEGORY CARDS */
+.container{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:30px;
+  padding:60px 20px;
+}
+
+.card{
+  background:white;
+  width:300px;
+  padding:30px;
+  border-radius:15px;
+  text-align:center;
+  box-shadow:0 10px 20px rgba(0,0,0,0.1);
+  transition:.3s;
+}
+
+.card:hover{
+  transform:translateY(-10px);
+}
+
+.card h2{
+  margin:15px 0;
+}
+
+/* FOOTER */
+footer{
+  background:#2c3e50;
+  color:white;
+  padding:50px 20px;
+}
+
+.footer-grid{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  gap:30px;
+}
+
+.footer-links{
+  list-style:none;
+}
+
+.footer-links li{
+  margin-bottom:10px;
+}
+
+.footer-links a{
+  color:white;
+  text-decoration:none;
+}
+
+.footer-links a:hover{
+  color:#8BC34A;
+}
+
+.copyright{
+  text-align:center;
+  margin-top:30px;
+  opacity:.7;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .nav-links{display:none;}
+  .feature-grid,.container{
+    flex-direction:column;
+    align-items:center;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<nav>
+<div class="logo">NutriGuide</div>
+<ul class="nav-links">
+<li><a href="#">Home</a></li>
+<li><a href="#">Meal Plan</a></li>
+<li><a href="#">Food Result</a></li>
+<li>
+<a href="#">Food ▼</a>
+<div class="dropdown-content">
+<a href="#">Energy Foods</a>
+<a href="#">Body Building Foods</a>
+<a href="#">Protective Foods</a>
+</div>
+</li>
+<li>
+<a href="#">Account ▼</a>
+<div class="dropdown-content">
+<a href="#">Login</a>
+<a href="#">Register</a>
+</div>
+</li>
+</ul>
+</nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+<h1>Healthy foods that are suitable for your health</h1>
+<p>NutriGuide provides nutrition advice tailored to your lifestyle for a balanced diet.</p>
+<a href="#" class="btn">Free Trial</a>
+<a href="#" class="btn">Learn More</a>
+</section>
+
+<!-- SAMPLE MEAL PLANS -->
+<section class="section">
+<div class="section-title">
+<h2>Daily Meal Plans</h2>
+</div>
+
+<div class="feature-grid">
+
+<div class="feature-card">
+<div class="feature-image">
+<img src="https://img.freepik.com/premium-photo/plate-with-paleo-diet-food-boiled-eggs-avocado-cucumber-nuts-cherry-strawberries-paleo-breakfast_2829-3702.jpg">
+</div>
+<div class="feature-content">
+<h4>Diabetes Meal Plan</h4>
+<p><strong>Energy:</strong> Brown Rice</p>
+<p><strong>Body Building:</strong> Chicken</p>
+<p><strong>Protective:</strong> Spinach</p>
+<p><strong>Time:</strong> Breakfast</p>
+</div>
+</div>
+
+<div class="feature-card">
+<div class="feature-image">
+<img src="https://img.freepik.com/premium-photo/healthy-lunch-box-with-salad_2829-14606.jpg">
+</div>
+<div class="feature-content">
+<h4>Weight Loss Plan</h4>
+<p><strong>Energy:</strong> Oats</p>
+<p><strong>Body Building:</strong> Eggs</p>
+<p><strong>Protective:</strong> Broccoli</p>
+<p><strong>Time:</strong> Lunch</p>
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- FOOD TYPES -->
+<div class="container">
+
+<div class="card">
+<h2>Energy Foods</h2>
+<p>Provide sustained energy and support bodily functions.</p>
+<a href="#" class="btn">See More</a>
+</div>
+
+<div class="card">
+<h2>Body Building Foods</h2>
+<p>Rich in protein and essential nutrients for muscle growth.</p>
+<a href="#" class="btn">See More</a>
+</div>
+
+<div class="card">
+<h2>Protective Foods</h2>
+<p>Help prevent diseases and strengthen immunity.</p>
+<a href="#" class="btn">See More</a>
+</div>
+
+</div>
+
+<footer>
+<div class="footer-grid">
+<div>
+<h3>NutriGuide</h3>
+<p>The best nutrition advice for your health</p>
+</div>
+<div>
+<h3>Links</h3>
+<ul class="footer-links">
+<li><a href="#">Home</a></li>
+<li><a href="#">Services</a></li>
+<li><a href="#">Contact</a></li>
+</ul>
+</div>
+<div>
+<h3>Contact</h3>
+<p>09123456789</p>
+<p>info@nutriguide.com</p>
+<p>Monywa, Myanmar</p>
+</div>
+</div>
+
+<div class="copyright">
+© 2023 NutriGuide. All rights reserved.
+</div>
+</footer>
+
+</body>
+</html>

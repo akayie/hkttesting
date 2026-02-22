@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diet&Nutri | Register</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:'Poppins',sans-serif;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:#1ccd51;
+  position:relative;
+}
+
+.background{
+  position:fixed;
+  inset:0;
+  z-index:-1;
+}
+
+.background img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+/* Form Box */
+.form-container{
+  background:rgba(255,255,255,0.7);
+  backdrop-filter:blur(10px);
+  padding:2.5rem;
+  border-radius:20px;
+  width:100%;
+  max-width:750px;
+  box-shadow:0 15px 35px rgba(0,0,0,0.2);
+  animation:fadeIn 0.6s ease;
+}
+
+@keyframes fadeIn{
+  from{opacity:0; transform:translateY(20px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+h1{
+  text-align:center;
+  margin-bottom:5px;
+}
+
+.subtitle{
+  text-align:center;
+  margin-bottom:25px;
+  color:#555;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+}
+
+input, select{
+  width:100%;
+  padding:12px;
+  border:1px solid #ccc;
+  border-radius:8px;
+  font-size:14px;
+  outline:none;
+  transition:0.3s;
+}
+
+input:focus, select:focus{
+  border-color:#1ccd51;
+  box-shadow:0 0 0 2px rgba(28,205,81,0.3);
+}
+
+.full{
+  grid-column:1 / -1;
+}
+
+button{
+  width:200px;
+  padding:12px;
+  background:#ff6347;
+  color:white;
+  border:none;
+  border-radius:8px;
+  font-weight:bold;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+button:hover{
+  background:#ff99aa;
+  color:#800040;
+  transform:scale(1.05);
+}
+
+.center{
+  text-align:center;
+  margin-top:20px;
+}
+
+.error{
+  color:red;
+  font-size:13px;
+  text-align:center;
+  margin-bottom:10px;
+}
+
+@media(max-width:768px){
+  .grid{
+    grid-template-columns:1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background">
+  <img src="https://img.freepik.com/free-photo/top-view-tasty-grapefruits-juicy-fruit-slices-pink-surface_140725-88299.jpg">
+</div>
+
+<div class="form-container">
+  <h1>Diet&Nutri</h1>
+  <p class="subtitle">Create Your Account</p>
+
+  <div class="error" id="errorMsg"></div>
+
+  <form id="registerForm">
+
+    <div class="grid">
+
+      <div>
+        <input type="text" id="name" placeholder="User Name" required>
+      </div>
+
+      <div>
+        <input type="email" id="email" placeholder="Email Address" required>
+      </div>
+
+      <div>
+        <input type="password" id="password" placeholder="Password" required>
+      </div>
+
+      <div>
+        <input type="number" id="age" placeholder="Age" required>
+      </div>
+
+      <div>
+        <select id="gender" required>
+          <option value="">Select Gender</option>
+          <option>Male</option>
+          <option>Female</option>
+        </select>
+      </div>
+
+      <div>
+        <input type="number" id="height" placeholder="Height (cm)" required>
+      </div>
+
+      <div>
+        <input type="number" id="weight" placeholder="Weight (kg)" required>
+      </div>
+
+      <div class="full">
+        <select id="disease" required>
+          <option value="">Select Disease</option>
+          <option>Diabetes</option>
+          <option>Hypertension</option>
+          <option>Heart Disease</option>
+          <option>None</option>
+        </select>
+      </div>
+
+    </div>
+
+    <div class="center">
+      <button type="submit">Register</button>
+    </div>
+
+    <div class="center">
+      Already have an account?
+      <a href="#" style="color:#001f3f;font-weight:bold;">Login</a>
+    </div>
+
+  </form>
+</div>
+
+<script>
+document.getElementById("registerForm").addEventListener("submit", function(e){
+  e.preventDefault();
+
+  const name = document.getElementById("name").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value.trim();
+  const age = document.getElementById("age").value.trim();
+  const gender = document.getElementById("gender").value;
+  const height = document.getElementById("height").value.trim();
+  const weight = document.getElementById("weight").value.trim();
+  const disease = document.getElementById("disease").value;
+
+  const errorMsg = document.getElementById("errorMsg");
+
+  if(!name || !email || !password || !age || !gender || !height || !weight || !disease){
+    errorMsg.textContent = "Please fill all fields!";
+    return;
+  }
+
+  if(password.length < 6){
+    errorMsg.textContent = "Password must be at least 6 characters!";
+    return;
+  }
+
+  errorMsg.style.color = "green";
+  errorMsg.textContent = "Registration Successful! (Demo Only)";
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us | Diet & Nutrition System</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    .team-card{
+      background: linear-gradient(to bottom, #ffffff, #fdf2f8);
+      border-radius: 1.5rem;
+      padding: 1.5rem;
+      text-align:center;
+      box-shadow:0 10px 25px rgba(0,0,0,0.08);
+      transition:all 0.5s ease;
+    }
+
+    .team-card:hover{
+      transform:translateY(-12px);
+      box-shadow:0 20px 40px rgba(0,0,0,0.15);
+    }
+
+    .team-card-title{
+      font-size:2rem;
+      font-weight:800;
+      background:linear-gradient(270deg,#EC4899,#F472B6,#F9A8D4,#EC4899);
+      background-size:800% 800%;
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      text-shadow:0 0 8px rgba(236,72,153,0.6);
+      animation:gradient-glow 5s ease infinite;
+      transition:transform 0.3s ease;
+    }
+
+    .team-card:hover .team-card-title{
+      transform:scale(1.2);
+    }
+
+    @keyframes gradient-glow{
+      0%{background-position:0% 50%;}
+      50%{background-position:100% 50%;}
+      100%{background-position:0% 50%;}
+    }
+  </style>
+</head>
+
+<body class="bg-gradient-to-br from-green-50 via-teal-50 to-green-100 text-gray-800 font-sans">
+
+  <!-- Hero -->
+  <section class="text-center py-20 bg-gradient-to-r from-green-100 via-teal-50 to-green-100">
+    <h2 class="text-4xl font-bold mb-5">ကျွန်ုပ်တို့အကြောင်း</h2>
+    <p class="text-lg md:text-xl text-gray-700 max-w-2xl mx-auto font-['Karla']">
+      စိတ်ကြိုက်အစားအစာနှင့် အာဟာရအကြံပြုချက်များဖြင့် ကျန်းမာရေးနှင့်ညီညွတ်သော လူနေမှုပုံစံကို မြှင့်တင်ပါ။
+    </p>
+  </section>
+
+  <!-- About Content -->
+  <section class="container mx-auto py-16 px-6">
+    <div class="bg-white rounded-3xl shadow-2xl p-10 transition-transform hover:scale-105 duration-500">
+      <p class="text-lg leading-relaxed text-gray-700">
+        Welcome to <span class="font-semibold text-pink-500">Diet and Nutrition Recommendation System</span> –
+        သင်၏ ကျန်းမာသော နေထိုင်မှု အတွက် စမတ်ကျသော အဖော် ဖြစ်သည်။
+      </p>
+    </div>
+  </section>
+
+  <!-- Team Section -->
+  <section class="container mx-auto py-16 px-6">
+    <h3 class="text-3xl font-bold mb-10 text-center">🌟 Meet Our Team</h3>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+
+      <div class="team-card">
+        <div class="w-32 h-32 mx-auto mb-4 rounded-full border-4 border-green-400 shadow-md overflow-hidden">
+          <img src="https://www.shutterstock.com/image-vector/cute-anime-boy-dark-blue-600nw-2313540141.jpg"
+               class="w-full h-full object-cover">
+        </div>
+        <h4 class="team-card-title">Hein Htet Aung</h4>
+        <p class="text-gray-600">Nutrition Specialist</p>
+      </div>
+
+      <div class="team-card">
+        <div class="w-32 h-32 mx-auto mb-4 rounded-full border-4 border-green-400 shadow-md overflow-hidden">
+          <img src="https://i.pinimg.com/1200x/37/c4/d9/37c4d9c01d325b75d8f979d7aacddb0d.jpg"
+               class="w-full h-full object-cover">
+        </div>
+        <h4 class="team-card-title">Akayie Kyaw</h4>
+        <p class="text-gray-600">System & Nutrition Coordinator</p>
+      </div>
+
+      <div class="team-card">
+        <div class="w-32 h-32 mx-auto mb-4 rounded-full border-4 border-green-400 shadow-md overflow-hidden">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSD0ULn1zSbQfbFT7c657B-5zTtPzXkzrnPhg&s"
+               class="w-full h-full object-cover">
+        </div>
+        <h4 class="team-card-title">Chan Myae Hinn</h4>
+        <p class="text-gray-600">Nutrition Consultant</p>
+      </div>
+
+    </div>
+  </section>
+
+</body>
+</html>

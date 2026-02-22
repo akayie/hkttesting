@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Diet Chart</title>
+
+<!-- Bootstrap 5 CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- FontAwesome for icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- Custom CSS -->
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-light">
+
+<div class="container py-5">
+
+    <!-- Page Header -->
+    <div class="text-center mb-5">
+        <h3 class="text-danger display-6">🍎 သင်၏ နေ့စဉ် အစားအစာ စာရင်း</h3>
+        <p class="text-muted">နေ့စဉ် စားသောက်မှုကို ထိန်းသိမ်းပြီး ကိုယ်အလေးချိန် တိုးတက်မှုကို ကြည့်ရှုနိုင်ပါသည်။</p>
+    </div>
+
+    <!-- BMI Card -->
+    <div id="bmiSection" class="card p-4 mb-4 shadow scroll-card"></div>
+
+    <!-- Table Card -->
+    <div class="card mb-4 shadow scroll-card">
+        <div class="card-body">
+            <h5 class="card-title text-center mb-3">နေ့စဉ်စားသောက်မှု မှတ်တမ်းများ</h5>
+            <div class="table-responsive">
+                <table class="table table-bordered text-center mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>နေ့</th>
+                            <th>မနက်စာ</th>
+                            <th>နေ့လယ်စာ</th>
+                            <th>ညစာ</th>
+                            <th>ကိုယ်အလေးချိန် (kg)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="dietTable"></tbody>
+                </table>
+            </div>
+            <div class="text-center mt-3">
+                <button id="seeMoreBtn" class="btn btn-primary">နောက်ထပ် ဖတ်ရှုရန်</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Charts -->
+    <div class="row g-4">
+        <div class="col-md-6 scroll-card">
+            <div class="card shadow p-3">
+                <h6 class="text-center fw-bold mb-3">ကိုယ်အလေးချိန် တိုးတက်မှု</h6>
+                <canvas id="barChart"></canvas>
+            </div>
+        </div>
+        <div class="col-md-6 scroll-card">
+            <div class="card shadow p-3">
+                <h6 class="text-center fw-bold mb-3">စားသောက်မှု ပြီးစီးမှု</h6>
+                <canvas id="pieChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Custom JS -->
+<script src="script.js"></script>
+</body>
+</html>
